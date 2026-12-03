@@ -1,0 +1,10 @@
+java/src/fitting/Anchors.java
+java/src/fitting/SimilarityTransform.java
+java/src/fitting/TryOnRequest.java
+java/src/fitting/PngImageLoader.java
+java/src/fitting/PreviewRenderer.java
+java/src/fitting/BilinearRenderer.java
+java/src/fitting/TryOnService.java
+java/src/fitting/ResultWriter.java
+java/src/fitting/Main.java
+java/test/fitting/TestSuite.java

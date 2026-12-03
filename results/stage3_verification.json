@@ -1,0 +1,177 @@
+{
+  "date": "2026-12-03",
+  "java": "java version \"21.0.12.1\" 2026-08-18 LTS\nJava(TM) SE Runtime Environment (build 21.0.12.1+1-LTS-4)\nJava HotSpot(TM) 64-Bit Server VM (build 21.0.12.1+1-LTS-4, mixed mode, sharing)\n",
+  "python": "3.12.16 (main, Oct 26 2026, 13:59:40) [Clang 23.1.3 ]",
+  "logs": [
+    {
+      "command": [
+        "javac",
+        "-encoding",
+        "UTF-8",
+        "-Xlint:all",
+        "-d",
+        "java/build",
+        "@java/sources.txt"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "java",
+        "-cp",
+        "java/build",
+        "fitting.TestSuite"
+      ],
+      "exit_code": 0,
+      "stdout": "PASS identity\nPASS known_transform\nPASS tilted_anchor_mapping\nPASS coincident\nPASS reversed\nPASS nonfinite\nPASS bounds\nPASS scale_limits\nPASS alpha_and_unchanged_inputs\nPASS empty_layer\nPASS bad_image\nPASS pixel_limit_before_decode\nPASS garment_alpha\nPASS person_white_background\nPASS jpeg_rejected\nPASS missing_config\nPASS invalid_identifier\nPASS renderer_injection\nPASS end_to_end_and_no_overwrite\nPASS invalid_attempt_no_output\nRESULT: 20/20 passed\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "tests.test_fitting"
+      ],
+      "exit_code": 0,
+      "stdout": "PASS test_identity\nPASS test_known_transform\nPASS test_tilt_anchor_mapping\nPASS test_coincident\nPASS test_bounds\nPASS test_nonfinite\nPASS test_scale_limit\nPASS test_alpha_pixels\nPASS test_bad_images\nPASS test_pixel_limit\nPASS test_end_to_end\nPASS test_invalid_no_output\nRESULT: 12/12 passed\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "java",
+        "-cp",
+        "java/build",
+        "fitting.Main",
+        "examples/straight.properties",
+        "results/java_straight"
+      ],
+      "exit_code": 0,
+      "stdout": "SUCCESS: 400x600 SimilarityTransform[a=1.4, b=0.0, tx=60.0, ty=118.0]\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "fitting.py",
+        "examples/straight.json",
+        "results/python_straight"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"attempt_id\": \"straight\", \"asset_id\": \"front-v1\", \"product_id\": \"TSHIRT-001\", \"person_anchors\": [[130.0, 160.0], [270.0, 160.0]], \"garment_anchors\": [[50.0, 30.0], [150.0, 30.0]], \"width\": 400, \"height\": 600, \"transform\": {\"a\": 1.4, \"b\": 0.0, \"tx\": 60.0, \"ty\": 118.0}, \"notice\": \"Визуальный эскиз. Размер, посадка и свойства ткани не определяются.\", \"preview\": \"preview.png\", \"status\": \"success\"}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "java",
+        "-cp",
+        "java/build",
+        "fitting.Main",
+        "examples/tilted.properties",
+        "results/java_tilted"
+      ],
+      "exit_code": 0,
+      "stdout": "SUCCESS: 400x600 SimilarityTransform[a=1.55, b=-0.3, tx=33.5, ty=143.5]\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "fitting.py",
+        "examples/tilted.json",
+        "results/python_tilted"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"attempt_id\": \"tilted\", \"asset_id\": \"front-v1\", \"product_id\": \"TSHIRT-001\", \"person_anchors\": [[120.0, 175.0], [275.0, 145.0]], \"garment_anchors\": [[50.0, 30.0], [150.0, 30.0]], \"width\": 400, \"height\": 600, \"transform\": {\"a\": 1.55, \"b\": -0.3, \"tx\": 33.5, \"ty\": 143.5}, \"notice\": \"Визуальный эскиз. Размер, посадка и свойства ткани не определяются.\", \"preview\": \"preview.png\", \"status\": \"success\"}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "java",
+        "-cp",
+        "java/build",
+        "fitting.Main",
+        "examples/invalid.properties",
+        "results/java_invalid"
+      ],
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "ERROR: SPAN: left-to-right distance must be at least 2 px\n"
+    },
+    {
+      "command": [
+        "java",
+        "-cp",
+        "java/build",
+        "fitting.Main",
+        "examples/straight.properties",
+        "results/java_straight"
+      ],
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "ERROR: OUTPUT: use a new result directory\n"
+    },
+    {
+      "command": [
+        "java",
+        "-version"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "java version \"21.0.12.1\" 2026-08-18 LTS\nJava(TM) SE Runtime Environment (build 21.0.12.1+1-LTS-4)\nJava HotSpot(TM) 64-Bit Server VM (build 21.0.12.1+1-LTS-4, mixed mode, sharing)\n"
+    }
+  ],
+  "comparisons": [
+    {
+      "example": "straight",
+      "transform": {
+        "a": 1.4,
+        "b": 0.0,
+        "tx": 60.0,
+        "ty": 118.0
+      },
+      "width": 400,
+      "height": 600,
+      "max_channel_difference": 2,
+      "mean_channel_difference": 0.0067194444444444446,
+      "differing_pixels": 2863,
+      "total_pixels": 240000,
+      "background": [
+        244,
+        244,
+        241
+      ],
+      "shirt": [
+        36,
+        102,
+        156
+      ]
+    },
+    {
+      "example": "tilted",
+      "transform": {
+        "a": 1.55,
+        "b": -0.3,
+        "tx": 33.5,
+        "ty": 143.5
+      },
+      "width": 400,
+      "height": 600,
+      "max_channel_difference": 2,
+      "mean_channel_difference": 0.008588888888888889,
+      "differing_pixels": 3574,
+      "total_pixels": 240000,
+      "background": [
+        244,
+        244,
+        241
+      ],
+      "shirt": [
+        36,
+        102,
+        156
+      ]
+    }
+  ]
+}

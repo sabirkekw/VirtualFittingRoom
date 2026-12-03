@@ -1,0 +1,48 @@
+@startuml
+skinparam classAttributeIconSize 0
+class Main { +{static} main(args: String[]): void }
+class TryOnService {
+ -loader: PngImageLoader
+ -renderer: PreviewRenderer
+ +preview(request: TryOnRequest): PreviewResult
+}
+class PngImageLoader {
+ -maxPixels: long
+ +load(path: Path, garment: boolean): BufferedImage
+}
+interface PreviewRenderer { +render(person, garment, transform): BufferedImage }
+class BilinearRenderer { +render(person, garment, transform): BufferedImage }
+class ResultWriter { +write(path, request, result): void }
+class TryOnRequest <<record>> {
+ -attemptId, productId, assetId: String
+ -person, garment: Path
+ -personAnchors, garmentAnchors: Anchors
+ +{static} read(path: Path): TryOnRequest
+}
+class Anchors <<record>> {
+ -left, right: Point
+ +validateBounds(width, height): void
+ +{static} parse(value: String): Anchors
+}
+class "Anchors.Point" as Point <<record>> { -x, y: double }
+class SimilarityTransform <<record>> {
+ -a, b, tx, ty: double
+ +{static} between(source, target): SimilarityTransform
+ +apply(point): Point
+}
+class "TryOnService.PreviewResult" as PreviewResult <<record>> {
+ -image: BufferedImage
+ -transform: SimilarityTransform
+}
+Main ..> TryOnService
+Main ..> ResultWriter
+Main ..> TryOnRequest
+TryOnService --> "1" PngImageLoader
+TryOnService --> "1" PreviewRenderer
+TryOnService ..> PreviewResult
+PreviewRenderer <|.. BilinearRenderer
+TryOnRequest --> "2" Anchors
+Anchors --> "2" Point
+SimilarityTransform ..> Anchors
+PreviewResult --> "1" SimilarityTransform
+@enduml

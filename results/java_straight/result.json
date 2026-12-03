@@ -1,0 +1,11 @@
+{
+  "attempt_id": "straight",
+  "product_id": "TSHIRT-001",
+  "asset_id": "front-v1",
+  "width": 400, "height": 600,
+  "person_anchors": [[130.0,160.0],[270.0,160.0]],
+  "garment_anchors": [[50.0,30.0],[150.0,30.0]],
+  "transform": {"a": 1.4, "b": 0.0, "tx": 60.0, "ty": 118.0},
+  "preview": "preview.png", "status": "success",
+  "notice": "Визуальный эскиз. Размер, посадка и свойства ткани не определяются."
+}
